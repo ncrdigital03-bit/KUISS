@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Petualangan Belajar SPLDV</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap");
+
+      :root {
+        --ungu: #8065c9;
+        --ungu-muda: #eee8ff;
+        --pink: #ffb8d0;
+        --teks: #37304c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background: #f8f5ff;
+        color: var(--teks);
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+      }
+
+      header {
+        padding: 18px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 3px 15px #8065c91c;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .logo {
+        font-size: 21px;
+        font-weight: 900;
+        color: var(--ungu);
+      }
+
+      .logo span {
+        color: #ff8eaf;
+      }
+
+      .header-label {
+        color: #827a96;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1100px;
+        margin: auto;
+      }
+
+      /* BACKGROUND SEMUA HALAMAN */
+
+      #beranda,
+      #halamanMateri {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.45)),
+          url("images.jpg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+      }
+
+      /* HALAMAN BERANDA */
+
+      #beranda {
+        min-height: 90vh;
+        padding: 55px 0;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 35px;
+      }
+
+      .hero-text {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 8px 25px #55408018;
+        backdrop-filter: blur(4px);
+      }
+
+      .hero-text .label {
+        display: inline-block;
+        padding: 9px 17px;
+        background: #eee8ff;
+        color: var(--ungu);
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(35px, 5vw, 55px);
+        line-height: 1.15;
+        color: #51417e;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 span {
+        color: #ed85ad;
+      }
+
+      .hero p {
+        line-height: 1.8;
+        color: #625c70;
+        font-size: 16px;
+        margin-bottom: 25px;
+      }
+
+      .btn-mulai {
+        background: linear-gradient(120deg, #8065c9, #aa83e8);
+        color: white;
+        padding: 14px 27px;
+        border-radius: 30px;
+        font-weight: 900;
+        font-size: 15px;
+        box-shadow: 0 7px 18px #8065c94a;
+        transition: 0.3s;
+      }
+
+      .btn-mulai:hover {
+        transform: translateY(-4px);
+      }
+
+      .hero-art {
+        position: relative;
+        animation: melayang 4s ease-in-out infinite;
+        background: rgba(255, 255, 255, 0.78);
+        padding: 15px;
+        border-radius: 25px;
+        backdrop-filter: blur(4px);
+      }
+
+      .hero-art svg {
+        width: 100%;
+        max-width: 510px;
+        display: block;
+        margin: auto;
+      }
+
+      .bubble {
+        position: absolute;
+        background: white;
+        padding: 11px 16px;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px #55408018;
+        font-weight: 800;
+        color: var(--ungu);
+        animation: melayang 3s infinite ease-in-out;
+        z-index: 2;
+      }
+
+      .bubble.one {
+        top: 12%;
+        right: 0;
+      }
+
+      .bubble.two {
+        bottom: 12%;
+        left: 0;
+        animation-delay: 1s;
+      }
+
+      .info-strip {
+        margin-top: 55px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+
+      .info-box {
+        background: rgba(255, 255, 255, 0.92);
+        padding: 18px;
+        text-align: center;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px #8065c915;
+      }
+
+      .info-box .emoji {
+        font-size: 27px;
+        margin-bottom: 7px;
+      }
+
+      .info-box strong {
+        color: var(--ungu);
+      }
+
+      /* HALAMAN MENU DAN MATERI */
+
+      #halamanMateri {
+        display: none;
+        min-height: 100vh;
+        padding: 35px 0 60px;
+      }
+
+      .judul-halaman {
+        text-align: center;
+        margin-bottom: 30px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 20px;
+        backdrop-filter: blur(4px);
+      }
+
+      .judul-halaman h2 {
+        color: #59458c;
+        font-size: 32px;
+      }
+
+      .judul-halaman p {
+        color: #898197;
+        margin-top: 8px;
+      }
+
+      .karakter-kecil {
+        width: 150px;
+        display: block;
+        margin: 0 auto 10px;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+      }
+
+      .menu-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        border-radius: 22px;
+        padding: 23px 17px;
+        text-align: center;
+        box-shadow: 0 5px 20px #7860b21a;
+        transition: 0.3s;
+        border: 2px solid transparent;
+        animation: muncul 0.5s both;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-7px) rotate(-1deg);
+        border-color: #c9b7ff;
+      }
+
+      .menu-card .ikon {
+        font-size: 35px;
+        margin-bottom: 10px;
+      }
+
+      .menu-card h3 {
+        color: #5d4b8c;
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+
+      .menu-card p {
+        color: #91899f;
+        font-size: 12px;
+      }
+
+      .menu-card button {
+        margin-top: 13px;
+        background: #eee8ff;
+        color: #7156b5;
+        border-radius: 20px;
+        padding: 8px 18px;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .menu-card button:hover {
+        background: #8065c9;
+        color: white;
+      }
+
+      /* KOTAK MATERI */
+
+      #areaMateri {
+        display: none;
+        margin-top: 25px;
+      }
+
+      .materi-box {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 8px 25px #7860b21a;
+        animation: masuk 0.45s ease;
+      }
+
+      .materi-box h2 {
+        color: #624a9b;
+        font-size: 26px;
+        margin-bottom: 18px;
+      }
+
+      .materi-box h3 {
+        color: #8469c6;
+        margin: 20px 0 8px;
+      }
+
+      .materi-box p,
+      .materi-box li {
+        color: #625c70;
+        line-height: 1.8;
+        margin-bottom: 10px;
+      }
+
+      .materi-box ul {
+        padding-left: 22px;
+      }
+
+      .rumus {
+        background: rgba(240, 234, 255, 0.95);
+        padding: 18px;
+        border-radius: 15px;
+        text-align: center;
+        color: #6549a5;
+        font-size: 22px;
+        font-weight: 900;
+        margin: 18px 0;
+      }
+
+      .contoh {
+        background: rgba(255, 245, 223, 0.95);
+        padding: 18px;
+        border-left: 5px solid #ffc85c;
+        border-radius: 12px;
+        margin: 15px 0;
+      }
+
+      .gambar-kartu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .gambar-kartu .item {
+        background: rgba(248, 244, 255, 0.95);
+        border-radius: 17px;
+        padding: 17px;
+        text-align: center;
+      }
+
+      .gambar-kartu .item .emoji {
+        font-size: 38px;
+      }
+
+      .gambar-kartu .item p {
+        font-weight: 800;
+        color: #725aa9;
+        margin-top: 8px;
+      }
+
+      .tombol-kembali {
+        background: #8065c9;
+        color: white;
+        padding: 11px 22px;
+        border-radius: 25px;
+        font-weight: 800;
+        margin-top: 20px;
+      }
+
+      .tombol-kembali:hover {
+        background: #684bb2;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        background: rgba(238, 232, 255, 0.95);
+        color: #76669c;
+        font-size: 13px;
+      }
+
+      /* ANIMASI */
+
+      @keyframes melayang {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+
+      @keyframes muncul {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes masuk {
+        from {
+          opacity: 0;
+          transform: translateX(25px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      /* TAMPILAN HP */
+
+      @media (max-width: 750px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .hero-art {
+          max-width: 440px;
+          margin: auto;
+        }
+
+        .menu-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .gambar-kartu {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .menu-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .info-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .materi-box {
+          padding: 20px;
+        }
+
+        header {
+          padding: 15px 5%;
+        }
+
+        .header-label {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">📚 Petualangan <span>SPLDV</span></div>
+      <div class="header-label">Belajar Matematika Jadi Seru!</div>
+    </header>
+
+    <!-- HALAMAN UTAMA -->
+
+    <section id="beranda">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-text">
+            <div class="label">🌈 MEDIA PEMBELAJARAN INTERAKTIF</div>
+
+            <h1>
+              Ayo Belajar<br />
+              <span>SPLDV!</span>
+            </h1>
+
+            <p>
+              Halo, teman-teman! Selamat datang di petualangan belajar Sistem
+              Persamaan Linear Dua Variabel. Yuk, belajar matematika dengan cara
+              yang menyenangkan melalui materi, gambar, dan contoh soal!
+            </p>
+
+            <button class="btn-mulai" onclick="masukMateri()">
+              Mulai Petualangan 🚀
+            </button>
+          </div>
+
+          <!-- ILUSTRASI ANAK SEKOLAH -->
+
+          <div class="hero-art">
+            <div class="bubble one">Semangat Belajar! ⭐</div>
+            <div class="bubble two">Aku suka Matematika! 💜</div>
+
+            <svg viewBox="0 0 500 390" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="250" cy="345" rx="205" ry="22" fill="#dcd1f7" />
+
+              <circle cx="405" cy="65" r="34" fill="#ffe49c" />
+
+              <path
+                d="M45 100 Q45 75 70 78 Q80 45 112 62 Q135 45 151 78 Q175 75 175 100Z"
+                fill="#fff"
+              />
+
+              <circle cx="90" cy="48" r="4" fill="#ffb5d0" />
+              <circle cx="170" cy="145" r="5" fill="#b69de9" />
+              <circle cx="350" cy="120" r="5" fill="#ffb5d0" />
+
+              <rect
+                x="160"
+                y="45"
+                width="180"
+                height="105"
+                rx="12"
+                fill="#8d75c9"
+              />
+              <rect
+                x="170"
+                y="55"
+                width="160"
+                height="85"
+                rx="7"
+                fill="#4f8c83"
+              />
+
+              <text
+                x="250"
+                y="88"
+                text-anchor="middle"
+                font-size="17"
+                font-weight="bold"
+                fill="white"
+              >
+                BELAJAR
+              </text>
+              <text
+                x="250"
+                y="115"
+                text-anchor="middle"
+                font-size="20"
+                font-weight="bold"
+                fill="#fff3a9"
+              >
+                SPLDV
+              </text>
+
+              <rect
+                x="90"
+                y="270"
+                width="320"
+                height="17"
+                rx="8"
+                fill="#d99b70"
+              />
+              <path
+                d="M120 285 L110 340 M380 285 L390 340"
+                stroke="#b87959"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+
+              <!-- Anak pertama -->
+              <path
+                d="M90 205 Q85 160 130 160 Q175 160 170 205 L170 270 L90 270Z"
+                fill="#8dbbfa"
+              />
+              <circle cx="130" cy="153" r="39" fill="#f4c39f" />
+              <path
+                d="M92 150 Q90 100 133 109 Q169 109 170 145 Q150 125 124 130 Q107 136 92 150Z"
+                fill="#49352f"
+              />
+              <circle cx="117" cy="155" r="4" fill="#44352f" />
+              <circle cx="145" cy="155" r="4" fill="#44352f" />
+              <path
+                d="M120 172 Q132 183 145 171"
+                fill="none"
+                stroke="#b75e62"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M96 210 Q65 220 80 252"
+                fill="none"
+                stroke="#f4c39f"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+              <path
+                d="M164 210 Q190 218 190 240"
+                fill="none"
+                stroke="#f4c39f"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+
+              <!-- Anak kedua -->
+              <path
+                d="M270 205 Q265 160 310 160 Q355 160 350 205 L350 270 L270 270Z"
+                fill="#ed9fbd"
+              />
+              <circle cx="310" cy="153" r="39" fill="#eab58e" />
+              <path
+                d="M272 150 Q270 100 313 109 Q349 109 350 145 Q330 125 304 130 Q287 136 272 150Z"
+                fill="#503a32"
+              />
+              <path
+                d="M280 127 Q255 150 273 190"
+                fill="none"
+                stroke="#503a32"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <circle cx="297" cy="155" r="4" fill="#44352f" />
+              <circle cx="325" cy="155" r="4" fill="#44352f" />
+              <path
+                d="M300 172 Q312 183 325 171"
+                fill="none"
+                stroke="#b75e62"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M276 210 Q250 218 250 240"
+                fill="none"
+                stroke="#eab58e"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+              <path
+                d="M344 210 Q370 220 360 250"
+                fill="none"
+                stroke="#eab58e"
+                stroke-width="13"
+                stroke-linecap="round"
+              />
+
+              <!-- Buku -->
+              <path
+                d="M180 253 Q215 240 250 255 L250 275 Q215 260 180 275Z"
+                fill="#fff0a8"
+                stroke="#d6b65e"
+                stroke-width="2"
+              />
+              <path
+                d="M250 255 Q285 240 320 253 L320 275 Q285 260 250 275Z"
+                fill="#b9dcff"
+                stroke="#78a9da"
+                stroke-width="2"
+              />
+              <path d="M250 255 L250 275" stroke="#9d8bc9" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="info-strip">
+          <div class="info-box">
+            <div class="emoji">📖</div>
+            <strong>Materi Lengkap</strong>
+            <p>Pelajari setiap submateri</p>
+          </div>
+
+          <div class="info-box">
+            <div class="emoji">✏️</div>
+            <strong>Contoh Soal</strong>
+            <p>Pahami langkah penyelesaian</p>
+          </div>
+
+          <div class="info-box">
+            <div class="emoji">🏆</div>
+            <strong>Kuis Interaktif</strong>
+            <p>Uji pemahamanmu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN MENU -->
+
+    <section id="halamanMateri">
+      <div class="container">
+        <div class="judul-halaman">
+          <svg
+            class="karakter-kecil"
+            viewBox="0 0 180 115"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M25 30 Q60 15 90 35 L90 95 Q60 75 25 90Z"
+              fill="#a9d9ff"
+              stroke="#8065c9"
+              stroke-width="3"
+            />
+            <path
+              d="M90 35 Q120 15 155 30 L155 90 Q120 75 90 95Z"
+              fill="#ffd5e5"
+              stroke="#8065c9"
+              stroke-width="3"
+            />
+            <path d="M90 35 L90 95" stroke="#8065c9" stroke-width="3" />
+            <path
+              d="M43 45 Q63 40 75 48 M43 58 Q63 53 75 61"
+              stroke="#8065c9"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <path
+              d="M105 48 Q125 40 140 45 M105 61 Q125 53 140 58"
+              stroke="#8065c9"
+              stroke-width="3"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <h2>🌟 Pilih Submateri SPLDV</h2>
+          <p>Klik salah satu kartu di bawah ini untuk mulai belajar!</p>
+        </div>
+
+        <div id="menuSubmateri" class="menu-grid">
+          <div class="menu-card">
+            <div class="ikon">📘</div>
+            <h3>Pengertian SPLDV</h3>
+            <p>Mengenal apa itu SPLDV</p>
+            <button onclick="bukaMateri('pengertian')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🧮</div>
+            <h3>Bentuk Umum SPLDV</h3>
+            <p>Mengenal bentuk persamaan</p>
+            <button onclick="bukaMateri('bentuk')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🔍</div>
+            <h3>Ciri-Ciri SPLDV</h3>
+            <p>Mengetahui karakteristiknya</p>
+            <button onclick="bukaMateri('ciri')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🎯</div>
+            <h3>Tujuan Pembelajaran</h3>
+            <p>Apa yang akan dipelajari?</p>
+            <button onclick="bukaMateri('tujuan')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🔄</div>
+            <h3>Metode Substitusi</h3>
+            <p>Menyelesaikan dengan substitusi</p>
+            <button onclick="bukaMateri('substitusi')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">➖</div>
+            <h3>Metode Eliminasi</h3>
+            <p>Menyelesaikan dengan eliminasi</p>
+            <button onclick="bukaMateri('eliminasi')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🔀</div>
+            <h3>Metode Campuran</h3>
+            <p>Menggabungkan dua metode</p>
+            <button onclick="bukaMateri('campuran')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">📈</div>
+            <h3>Metode Grafik</h3>
+            <p>Menyelesaikan melalui grafik</p>
+            <button onclick="bukaMateri('grafik')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">💡</div>
+            <h3>Jenis Penyelesaian</h3>
+            <p>Mengenal kemungkinan solusi</p>
+            <button onclick="bukaMateri('solusi')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🛒</div>
+            <h3>Penerapan SPLDV</h3>
+            <p>Contoh kehidupan sehari-hari</p>
+            <button onclick="bukaMateri('penerapan')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">📚</div>
+            <h3>PLSV dan SPLDV</h3>
+            <p>Mengetahui perbedaannya</p>
+            <button onclick="bukaMateri('perbedaan')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">⭐</div>
+            <h3>Kesimpulan</h3>
+            <p>Mengingat kembali materi</p>
+            <button onclick="bukaMateri('kesimpulan')">Buka Materi</button>
+          </div>
+
+          <div class="menu-card">
+            <div class="ikon">🏆</div>
+            <h3>Kuis Quizizz</h3>
+            <p>Uji kemampuanmu</p>
+            <button onclick="bukaMateri('kuis')">Buka Kuis</button>
+          </div>
+        </div>
+
+        <div id="areaMateri"></div>
+
+        <div style="text-align: center; margin-top: 30px">
+          <button class="tombol-kembali" onclick="kembaliBeranda()">
+            ← Kembali ke Beranda
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        🌸 Media Pembelajaran Matematika | Sistem Persamaan Linear Dua Variabel
+        🌸
+      </p>
+    </footer>
+
+    <script>
+      /* ISI MATERI */
+
+      const isiMateri = {
+        pengertian: `
+<h2>📘 Pengertian SPLDV</h2>
+<p>Sistem Persamaan Linear Dua Variabel (SPLDV) adalah kumpulan dua persamaan linear yang memiliki dua variabel. Kedua persamaan tersebut digunakan secara bersama-sama untuk menentukan nilai dari masing-masing variabel.</p>
+<p>Variabel yang biasa digunakan adalah x dan y.</p>
+<div class="rumus">SPLDV = Dua Persamaan + Dua Variabel</div>
+<div class="contoh">
+<strong>Contoh bentuk SPLDV:</strong>
+<p>x + y = 10</p>
+<p>2x + y = 14</p>
+</div>
+<p>Kedua persamaan tersebut saling berhubungan dan harus dipenuhi secara bersamaan.</p>
+`,
+
+        bentuk: `
+<h2>🧮 Bentuk Umum SPLDV</h2>
+<p>Bentuk umum sistem persamaan linear dua variabel adalah:</p>
+<div class="rumus">
+a₁x + b₁y = c₁<br><br>
+a₂x + b₂y = c₂
+</div>
+<p>Keterangan:</p>
+<ul>
+<li>x dan y adalah variabel.</li>
+<li>a dan b adalah koefisien.</li>
+<li>c adalah konstanta.</li>
+<li>a, b, dan c merupakan bilangan real.</li>
+</ul>
+`,
+
+        ciri: `
+<h2>🔍 Ciri-Ciri SPLDV</h2>
+<p>SPLDV memiliki beberapa karakteristik, yaitu:</p>
+<ul>
+<li>Memiliki dua variabel.</li>
+<li>Memiliki dua persamaan linear.</li>
+<li>Pangkat tertinggi setiap variabel adalah satu.</li>
+<li>Variabel yang digunakan sama pada kedua persamaan.</li>
+<li>Memiliki penyelesaian yang memenuhi kedua persamaan.</li>
+</ul>
+<div class="contoh">
+<strong>Contoh:</strong>
+<p>2x + y = 8</p>
+<p>x + y = 5</p>
+</div>
+`,
+
+        tujuan: `
+<h2>🎯 Tujuan Pembelajaran</h2>
+<p>Setelah mempelajari materi SPLDV, peserta didik diharapkan mampu:</p>
+<ul>
+<li>Menjelaskan pengertian dan bentuk umum SPLDV.</li>
+<li>Mengidentifikasi variabel, koefisien, dan konstanta.</li>
+<li>Menyelesaikan SPLDV menggunakan metode substitusi.</li>
+<li>Menyelesaikan SPLDV menggunakan metode eliminasi.</li>
+<li>Menyelesaikan SPLDV menggunakan metode campuran dan grafik.</li>
+<li>Menerapkan konsep SPLDV dalam permasalahan sehari-hari.</li>
+</ul>
+`,
+
+        substitusi: `
+<h2>🔄 Metode Substitusi</h2>
+<p>Metode substitusi adalah cara menyelesaikan SPLDV dengan mengganti salah satu variabel menggunakan bentuk yang diperoleh dari persamaan lainnya.</p>
+
+<h3>Contoh Soal</h3>
+<div class="contoh">
+<p>x + y = 10 ... (1)</p>
+<p>x - y = 2 ... (2)</p>
+</div>
+
+<h3>Langkah 1: Ubah salah satu persamaan</h3>
+<p>Dari persamaan (1):</p>
+<div class="rumus">x = 10 - y</div>
+
+<h3>Langkah 2: Substitusikan ke persamaan (2)</h3>
+<p>x - y = 2</p>
+<p>(10 - y) - y = 2</p>
+<p>10 - 2y = 2</p>
+<p>-2y = -8</p>
+<div class="rumus">y = 4</div>
+
+<h3>Langkah 3: Cari nilai x</h3>
+<p>x = 10 - y</p>
+<p>x = 10 - 4</p>
+<div class="rumus">x = 6</div>
+
+<h3>Hasil Akhir</h3>
+<p>Jadi, diperoleh x = 6 dan y = 4.</p>
+`,
+
+        eliminasi: `
+<h2>➖ Metode Eliminasi</h2>
+<p>Metode eliminasi adalah cara menyelesaikan SPLDV dengan menghilangkan salah satu variabel melalui operasi penjumlahan atau pengurangan persamaan.</p>
+
+<h3>Contoh Soal</h3>
+<div class="contoh">
+<p>x + y = 10 ... (1)</p>
+<p>x - y = 2 ... (2)</p>
+</div>
+
+<h3>Langkah 1: Hilangkan variabel y</h3>
+<p>x + y = 10</p>
+<p>x - y = 2</p>
+<p>---------------- +</p>
+<p>2x = 12</p>
+<div class="rumus">x = 6</div>
+
+<h3>Langkah 2: Hilangkan variabel x</h3>
+<p>x + y = 10</p>
+<p>x - y = 2</p>
+<p>---------------- -</p>
+<p>2y = 8</p>
+<div class="rumus">y = 4</div>
+
+<h3>Hasil Akhir</h3>
+<p>Jadi, nilai x = 6 dan y = 4.</p>
+`,
+
+        campuran: `
+<h2>🔀 Metode Campuran</h2>
+<p>Metode campuran merupakan metode penyelesaian SPLDV yang menggabungkan metode eliminasi dan substitusi.</p>
+
+<h3>Contoh Soal</h3>
+<div class="contoh">
+<p>2x + y = 14 ... (1)</p>
+<p>x + y = 9 ... (2)</p>
+</div>
+
+<h3>Langkah 1: Gunakan eliminasi</h3>
+<p>2x + y = 14</p>
+<p>x + y = 9</p>
+<p>---------------- -</p>
+<p>x = 5</p>
+
+<h3>Langkah 2: Gunakan substitusi</h3>
+<p>Masukkan x = 5 ke persamaan (2).</p>
+<p>5 + y = 9</p>
+<div class="rumus">y = 4</div>
+
+<h3>Hasil Akhir</h3>
+<p>Jadi, diperoleh x = 5 dan y = 4.</p>
+`,
+
+        grafik: `
+<h2>📈 Metode Grafik</h2>
+<p>Metode grafik adalah metode menyelesaikan SPLDV dengan menggambarkan kedua persamaan pada bidang koordinat. Titik perpotongan kedua garis merupakan penyelesaian SPLDV.</p>
+
+<h3>Contoh Soal</h3>
+<div class="contoh">
+<p>x + y = 6</p>
+<p>x - y = 2</p>
+</div>
+
+<h3>Langkah 1: Tentukan titik pada kedua garis</h3>
+<p>Persamaan pertama memiliki beberapa titik, misalnya (0,6) dan (6,0).</p>
+<p>Persamaan kedua memiliki beberapa titik, misalnya (0,-2) dan (2,0).</p>
+
+<h3>Langkah 2: Gambarkan garis</h3>
+
+<svg viewBox="0 0 340 270" width="100%" style="max-width:400px;display:block;margin:15px auto;background:#fbf9ff;border-radius:15px;">
+<defs>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+<path d="M25 0 L0 0 0 25" fill="none" stroke="#e6def7" stroke-width="1"/>
+</pattern>
+</defs>
+<rect x="35" y="15" width="250" height="225" fill="url(#grid)"/>
+<path d="M35 140 H300 M160 15 V240" stroke="#6c5a9a" stroke-width="2"/>
+<path d="M160 15 l-5 8 M160 15 l5 8 M300 140 l-8 -5 M300 140 l-8 5" stroke="#6c5a9a" fill="none" stroke-width="2"/>
+<path d="M60 40 L260 240" stroke="#ee8cb0" stroke-width="3"/>
+<path d="M60 190 L260 90" stroke="#7b9ee8" stroke-width="3"/>
+<circle cx="160" cy="140" r="6" fill="#8065c9"/>
+<text x="174" y="132" fill="#624a9b" font-size="12" font-weight="bold">(4,2)</text>
+<text x="304" y="145" fill="#624a9b" font-size="11">x</text>
+<text x="167" y="12" fill="#624a9b" font-size="11">y</text>
+</svg>
+
+<h3>Langkah 3: Tentukan titik perpotongan</h3>
+<p>Kedua garis berpotongan pada titik (4,2). Jadi, x = 4 dan y = 2.</p>
+`,
+
+        solusi: `
+<h2>💡 Jenis Penyelesaian SPLDV</h2>
+<p>SPLDV memiliki tiga kemungkinan jenis penyelesaian, yaitu:</p>
+
+<h3>1. Satu Penyelesaian</h3>
+<p>Dua garis saling berpotongan pada satu titik. Artinya, terdapat satu pasangan nilai x dan y yang memenuhi kedua persamaan.</p>
+
+<h3>2. Tidak Memiliki Penyelesaian</h3>
+<p>Dua garis sejajar dan tidak pernah berpotongan. Artinya, tidak ada pasangan nilai yang memenuhi kedua persamaan.</p>
+
+<h3>3. Memiliki Banyak Penyelesaian</h3>
+<p>Dua garis berhimpit atau berada pada garis yang sama. Artinya, terdapat banyak pasangan nilai yang memenuhi kedua persamaan.</p>
+`,
+
+        penerapan: `
+<h2>🛒 Penerapan SPLDV dalam Kehidupan Sehari-hari</h2>
+<p>SPLDV dapat digunakan untuk menyelesaikan berbagai permasalahan dalam kehidupan sehari-hari.</p>
+
+<div class="gambar-kartu">
+
+<div class="item">
+<div class="emoji">🛍️</div>
+<p>Belanja</p>
+<p>Menentukan harga dua barang.</p>
+</div>
+
+<div class="item">
+<div class="emoji">🍎</div>
+<p>Makanan</p>
+<p>Menghitung harga buah dan makanan.</p>
+</div>
+
+<div class="item">
+<div class="emoji">🎟️</div>
+<p>Tiket</p>
+<p>Menentukan harga tiket dewasa dan anak-anak.</p>
+</div>
+
+</div>
+
+<div class="contoh">
+<strong>Contoh permasalahan:</strong>
+<p>Rina membeli 2 buku dan 1 pensil seharga Rp11.000. Sementara itu, Dika membeli 1 buku dan 1 pensil seharga Rp7.000.</p>
+<p>Dengan SPLDV, kita dapat menentukan harga satu buku dan satu pensil.</p>
+</div>
+`,
+
+        perbedaan: `
+<h2>📚 Perbedaan PLSV dan SPLDV</h2>
+<p>PLSV dan SPLDV sama-sama membahas persamaan linear, tetapi memiliki perbedaan.</p>
+
+<div style="overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;margin-top:15px;">
+<tr style="background:#eee8ff;">
+<th style="padding:12px;border:1px solid #ddd;">Perbedaan</th>
+<th style="padding:12px;border:1px solid #ddd;">PLSV</th>
+<th style="padding:12px;border:1px solid #ddd;">SPLDV</th>
+</tr>
+
+<tr>
+<td style="padding:12px;border:1px solid #ddd;">Variabel</td>
+<td style="padding:12px;border:1px solid #ddd;">Satu</td>
+<td style="padding:12px;border:1px solid #ddd;">Dua</td>
+</tr>
+
+<tr>
+<td style="padding:12px;border:1px solid #ddd;">Persamaan</td>
+<td style="padding:12px;border:1px solid #ddd;">Satu</td>
+<td style="padding:12px;border:1px solid #ddd;">Dua</td>
+</tr>
+
+<tr>
+<td style="padding:12px;border:1px solid #ddd;">Contoh</td>
+<td style="padding:12px;border:1px solid #ddd;">x + 5 = 10</td>
+<td style="padding:12px;border:1px solid #ddd;">x + y = 10</td>
+</tr>
+</table>
+</div>
+`,
+
+        kesimpulan: `
+<h2>⭐ Kesimpulan</h2>
+<p>Sistem Persamaan Linear Dua Variabel (SPLDV) merupakan sistem yang terdiri dari dua persamaan linear dengan dua variabel.</p>
+<p>Untuk menyelesaikan SPLDV, terdapat beberapa metode yang dapat digunakan, yaitu:</p>
+<ul>
+<li>Metode substitusi.</li>
+<li>Metode eliminasi.</li>
+<li>Metode campuran.</li>
+<li>Metode grafik.</li>
+</ul>
+<p>Konsep SPLDV juga dapat diterapkan dalam kehidupan sehari-hari, seperti menentukan harga barang, menghitung jumlah benda, dan menyelesaikan permasalahan lainnya.</p>
+<div class="rumus">Tetap Semangat Belajar! 🌈</div>
+`,
+
+        kuis: `
+<h2>🏆 Kuis Interaktif Quizizz</h2>
+<p>Yeay! Kamu sudah mempelajari materi SPLDV. Sekarang waktunya menguji pemahamanmu.</p>
+
+<div style="text-align:center;padding:25px;background:#f4efff;border-radius:20px;margin-top:20px;">
+<div style="font-size:65px;">🏅</div>
+<h3>Siap Mengikuti Kuis?</h3>
+<p>Klik tombol di bawah untuk mengerjakan kuis melalui Quizizz.</p>
+
+<a href="https://wayground.com/join?gc=54498459" target="_blank"
+style="display:inline-block;background:#8065c9;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:900;margin-top:15px;">
+Mulai Kuis Quizizz 🚀
+</a>
+</div>
+`,
+      };
+
+      /* EFEK SUARA */
+
+      function bunyiKlik() {
+        try {
+          const audio = new (
+            window.AudioContext || window.webkitAudioContext
+          )();
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(550, audio.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(
+            850,
+            audio.currentTime + 0.12,
+          );
+
+          gain.gain.setValueAtTime(0.12, audio.currentTime);
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + 0.18,
+          );
+
+          oscillator.start();
+          oscillator.stop(audio.currentTime + 0.18);
+        } catch (e) {
+          console.log("Audio tidak tersedia");
+        }
+      }
+
+      /* MASUK KE MENU */
+
+      function masukMateri() {
+        bunyiKlik();
+
+        document.getElementById("beranda").style.display = "none";
+        document.getElementById("halamanMateri").style.display = "block";
+
+        document.getElementById("menuSubmateri").style.display = "grid";
+        document.getElementById("areaMateri").style.display = "none";
+
+        window.scrollTo(0, 0);
+      }
+
+      /* MEMBUKA SUBMATERI */
+
+      function bukaMateri(nama) {
+        bunyiKlik();
+
+        const area = document.getElementById("areaMateri");
+        const menu = document.getElementById("menuSubmateri");
+
+        menu.style.display = "none";
+        area.style.display = "block";
+
+        area.innerHTML = `
+        <div class="materi-box">
+            ${isiMateri[nama]}
+
+            <div style="text-align:center;">
+                <button class="tombol-kembali" onclick="kembaliMenu()">
+                    ← Kembali ke Daftar Submateri
+                </button>
+            </div>
+        </div>
+    `;
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      /* KEMBALI KE MENU */
+
+      function kembaliMenu() {
+        bunyiKlik();
+
+        document.getElementById("areaMateri").style.display = "none";
+        document.getElementById("menuSubmateri").style.display = "grid";
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      }
+
+      /* KEMBALI KE BERANDA */
+
+      function kembaliBeranda() {
+        bunyiKlik();
+
+        document.getElementById("halamanMateri").style.display = "none";
+        document.getElementById("beranda").style.display = "block";
+
+        window.scrollTo(0, 0);
+      }
+    </script>
+  </body>
+</html>
